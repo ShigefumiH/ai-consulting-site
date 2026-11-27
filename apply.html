@@ -3,26 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>応募フォーム | AIコンサルタント</title>
+<title>ご相談フォーム | 早田 茂史 AI事務改善</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip-link" href="#main">本文へスキップ</a>
 <header>
   <div class="wrap">
-    <a href="index.html" class="logo">AI<span>Consulting</span></a>
-    <nav><a href="index.html">TOPへ戻る</a></nav>
+    <a href="index.html" class="logo"><span>AI事務改善</span></a>
+    <nav aria-label="メイン"><a href="index.html">TOPへ戻る</a></nav>
   </div>
 </header>
 
-<div class="form-wrap">
-  <h2>応募・相談フォーム</h2>
-  <p class="lead">必要事項をご記入ください。無料相談をご希望の方は、<a href="https://x.com/kuronekoChance" target="_blank" rel="noopener">XのDM</a>からご連絡ください。</p>
+<main id="main" class="form-wrap">
+  <h1 style="font-size:28px;margin-bottom:8px">ご相談フォーム</h1>
+  <p class="lead">無料相談も、有料のご相談も、こちらから送れます。通常3営業日以内にお返事します。XのDMをご希望の方は、<a href="https://x.com/kuronekoChance" target="_blank" rel="noopener">XのDM（新しいタブで開きます）</a>からどうぞ。</p>
 
-  <form id="apply" novalidate>
+  <form id="apply" method="post" action="" novalidate>
+    <div class="field">
+      <fieldset>
+        <legend>ご相談の種類<span class="req">必須</span></legend>
+        <div class="checks">
+          <label><input type="radio" name="kind" value="無料相談" checked> 無料相談（手間を3つほど、ご記入ください）</label>
+          <label><input type="radio" name="kind" value="有料のご相談"> 有料のご相談</label>
+        </div>
+      </fieldset>
+    </div>
     <div class="field">
       <label for="name">お名前<span class="req">必須</span></label>
-      <input type="text" id="name" name="name" autocomplete="name" required>
-      <div class="error">お名前を入力してください。</div>
+      <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="err-name">
+      <div class="error" id="err-name">お名前を入力してください。</div>
     </div>
     <div class="field">
       <label for="company">会社名・屋号</label>
@@ -30,11 +40,11 @@
     </div>
     <div class="field">
       <label for="email">メールアドレス<span class="req">必須</span></label>
-      <input type="email" id="email" name="email" autocomplete="email" required>
-      <div class="error">正しいメールアドレスを入力してください。</div>
+      <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="err-email">
+      <div class="error" id="err-email">正しいメールアドレスを入力してください。</div>
     </div>
     <div class="field">
-      <label for="tel">電話番号</label>
+      <label for="tel">電話番号（任意）</label>
       <input type="tel" id="tel" name="tel" autocomplete="tel">
     </div>
     <div class="field">
@@ -51,9 +61,10 @@
       </fieldset>
     </div>
     <div class="field">
-      <label for="budget">ご予算の目安</label>
-      <select id="budget" name="budget">
-        <option value="">選択してください</option>
+      <label for="budget">ご予算の目安（任意）</label>
+      <p class="hint" id="hint-budget">選ばなくても送信できます。無料相談の場合は選ぶ必要はありません。</p>
+      <select id="budget" name="budget" aria-describedby="hint-budget">
+        <option value="">選択しない</option>
         <option>未定・相談したい</option>
         <option>〜10万円</option>
         <option>10〜30万円</option>
@@ -62,37 +73,53 @@
     </div>
     <div class="field">
       <label for="message">ご相談の詳細<span class="req">必須</span></label>
-      <textarea id="message" name="message" required placeholder="いちばん手間に感じていること、やりたいこと、時期の希望など"></textarea>
-      <div class="error">ご相談内容を入力してください。</div>
+      <p class="hint" id="hint-message"><strong>お客様の氏名・案件の内容など、守秘義務に関わる情報は書かないでください。</strong></p>
+      <textarea id="message" name="message" required placeholder="いちばん手間に感じていること、やりたいこと、時期の希望など" aria-describedby="hint-message err-message"></textarea>
+      <div class="error" id="err-message">ご相談内容を入力してください。</div>
     </div>
+
+    <div class="hp" aria-hidden="true"><label>この欄は空のままにしてください<input type="text" name="_honey" id="honey" tabindex="-1" autocomplete="off"></label></div>
+
     <div class="field">
-      <label style="font-weight:400;display:flex;gap:8px;align-items:center">
-        <input type="checkbox" id="agree" required> 個人情報の取り扱いに同意します<span class="req">必須</span>
+      <label class="agree" for="agree">
+        <input type="checkbox" id="agree" required aria-describedby="err-agree">
+        <span><a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー（新しいタブで開きます）</a>に同意します<span class="req">必須</span></span>
       </label>
-      <div class="error">同意が必要です。</div>
+      <div class="error" id="err-agree">同意が必要です。</div>
     </div>
     <button type="submit" class="btn">送信する</button>
-    <p class="note" style="margin-top:14px">※ご記入いただいた内容は、ご連絡の目的以外には使用しません。</p>
+    <p class="note" style="margin-top:14px">ご記入いただいた内容の利用目的は、プライバシーポリシーをご覧ください。送信内容は、Google のサービス（Google Apps Script・スプレッドシート・Gmail）で受け取り、記録します。お送りいただいた内容は、整理や返信の下書きのために、AI（Claude）に入力します。返信は私が自分で送ります。</p>
+    <p class="status" id="status" role="alert" aria-live="assertive"></p>
   </form>
 
-  <div class="thanks" id="thanks">
+  <div class="thanks" id="thanks" tabindex="-1">
     <h2>送信ありがとうございました</h2>
-    <p class="lead">内容を確認のうえ、ご連絡します。</p>
+    <p class="lead">内容を確認のうえ、3営業日以内にご連絡します。</p>
     <a href="index.html" class="btn ghost">TOPへ戻る</a>
   </div>
-</div>
+</main>
 
-<footer>© 2026 AI Consulting</footer>
+<footer>
+  <div class="wrap">
+    <div class="links"><a href="privacy.html">プライバシーポリシー</a><a href="index.html">TOPへ戻る</a></div>
+    <p>© 2026 早田 茂史</p>
+  </div>
+</footer>
 
 <script>
-// 送信先の設定：Formspree等のURLを入れると実際に送信されます。空のままだと画面表示のみ（送信されません）。
-const ENDPOINT = "https://formsubmit.co/ajax/3cb8af51d5ffb3a76a543c7719edb8b9";
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbyjaJ1QvjnJ9hcvmiGayp6-xdclXYaAk8Tk00aQYgddJAhniO5HJ8wTmvWhBfFuk9JCZw/exec";
 
 const form = document.getElementById("apply");
-const check = (id, ok) => document.getElementById(id).closest(".field").classList.toggle("invalid", !ok);
+const statusEl = document.getElementById("status");
+const mark = (id, ok) => {
+  const el = document.getElementById(id);
+  el.closest(".field").classList.toggle("invalid", !ok);
+  if (el.type !== "checkbox" || id === "agree") el.setAttribute("aria-invalid", String(!ok));
+};
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
+  statusEl.textContent = "";
   const v = (id) => document.getElementById(id).value.trim();
   const results = [
     ["name", v("name") !== ""],
@@ -100,25 +127,28 @@ form.addEventListener("submit", async (e) => {
     ["message", v("message") !== ""],
     ["agree", document.getElementById("agree").checked],
   ];
-  results.forEach(([id, ok]) => check(id, ok));
-  if (results.some(([, ok]) => !ok)) return;
+  results.forEach(([id, ok]) => mark(id, ok));
+  const firstBad = results.find(([, ok]) => !ok);
+  if (firstBad) { document.getElementById(firstBad[0]).focus(); return; }
 
-  if (ENDPOINT) {
-    try {
-      const res = await fetch(ENDPOINT, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: new FormData(form),
-      });
-      if (!res.ok) throw new Error();
-    } catch {
-      alert("送信に失敗しました。時間をおいて再度お試しください。");
-      return;
-    }
+  if (v("honey") !== "") return; // ボットは何も表示せず終了
+
+  if (!ENDPOINT) {
+    statusEl.textContent = "送信先がまだ設定されていません。（確認用の画面です。入力内容は送信されていません）";
+    return;
+  }
+  try {
+    // Google Apps Script は、別のサイトから結果を読ませない作りのため、no-cors で送る（結果は読めない）。
+    // 通信そのものが失敗した場合だけ、エラーになる。受信側の失敗は、受信側から自分宛てにメールで知らせる。
+    await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) });
+  } catch {
+    statusEl.textContent = "送信に失敗しました。時間をおいて、もう一度お試しください。";
+    return;
   }
   form.style.display = "none";
-  document.getElementById("thanks").style.display = "block";
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const t = document.getElementById("thanks");
+  t.style.display = "block";
+  t.focus();
 });
 </script>
 </body>
