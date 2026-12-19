@@ -191,3 +191,7 @@ input[type=checkbox], input[type=radio] { width: 22px; height: 22px; flex: none;
 .price-note h3 { font-size: 18px; margin-bottom: 8px; }
 .price-note p { color: var(--muted); font-size: 15px; margin-bottom: .6em; }
 .price-note p:last-child { margin-bottom: 0; }
+.shot { margin: 32px 0 0; max-width: 760px; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.shot.phone { max-width: 280px; }
+.shot figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
